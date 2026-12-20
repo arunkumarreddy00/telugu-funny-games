@@ -1,0 +1,139 @@
+/* Shared game stage */
+.playing main.wrap{padding-top:14px}
+.playing footer{display:none}
+.arena{max-width:770px;margin:auto}
+.arena-head,.hud,.timer-row,.time,.reminder,.feedback,.team,.team span,.earned,#hearts{display:flex;align-items:center;gap:9px}
+.arena-head,.hud,.feedback,.timer-row{justify-content:space-between}
+.arena-head{min-height:60px;margin-bottom:10px}
+.arena-head>strong{font-size:23px;text-align:center}
+.arena-head .small-link,.arena-head .tools{min-width:105px}
+.arena-head .tools{justify-content:flex-end}
+.play-area{box-shadow:0 20px 60px #06042122}
+.hud{background:var(--input);padding:15px 24px;font-size:18px}
+.time{color:var(--accent);font-variant-numeric:tabular-nums;flex-shrink:0}
+.center{text-align:center}
+.center .btn,.center .small-link{margin-inline:auto}
+.center .actions,.team,.earned,.reminder{justify-content:center}
+.center .actions .btn{margin:0}
+.result,.party,.question,.wheel-wrap{padding:clamp(24px,4vw,48px)}
+.result{display:grid;gap:18px;justify-items:center;align-content:center;min-height:390px;background:radial-gradient(ellipse at 50% 0%,#7947fa20,transparent 65%)}
+.result .actions{margin:10px 0}
+.big-score{font-size:40px;color:var(--accent);font-weight:850;line-height:1}
+.medallion{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:#ffcb251a;color:var(--accent);border:1px solid #ffcb2540}
+.earned,.reminder{color:var(--accent);font-weight:650}
+.earned{padding:6px 12px;background:#ffc51f12;border-radius:8px}
+
+/* Naughty Student */
+#hearts{color:var(--muted);gap:5px}
+.live{color:#ff516d}
+.live .icon{fill:currentColor}
+.scene{height:clamp(225px,41vh,410px);position:relative;isolation:isolate;overflow:hidden;background:#151129}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:center 35%;user-select:none}
+.mission{position:absolute;bottom:22%;display:grid;place-items:center;width:40px;height:40px;opacity:0;color:white;filter:drop-shadow(0 2px 4px #100325aa);transition:opacity .15s}
+.holding.safe .mission{opacity:1}
+.mission .icon{fill:#fff3bd;stroke:#552d74;stroke-width:1.5}
+.holding .mission-0{animation:fold .85s ease-in-out infinite alternate}
+.holding .mission-1{animation:slide-note .65s ease-in-out infinite alternate}
+.holding .mission-2{animation:soar .75s ease-in-out infinite alternate}
+@keyframes fold{from{transform:rotate(-20deg) scale(.8)}to{transform:rotate(16deg) scale(1.25)}}
+@keyframes slide-note{from{transform:translateY(-8px) rotate(-6deg)}to{transform:translateY(8px) rotate(10deg)}}
+@keyframes soar{from{transform:translateY(-6px) rotate(32deg)}to{transform:translateY(-44px) rotate(14deg)}}
+#dialogue{position:absolute;bottom:14px;left:50%;transform:translateX(-50%) rotate(-1deg);font-size:18px;text-align:center;width:max-content;max-width:94%;font-weight:750;border-radius:14px;padding:9px 17px;background:white;color:#141226;box-shadow:0 3px #1a122c}
+.scene.warn #dialogue{background:#ffdc4c}
+.scene.watch #dialogue{background:#ffe1e5}
+.caught img{animation:oops .28s ease-out}
+@keyframes oops{25%,75%{transform:translateX(6px) scale(1.05)}50%{transform:translateX(-6px) scale(1.05)}}
+.prank-body{padding:20px 28px;text-align:center}
+.prank-body .row{font-size:18px}
+.meter{width:100%;height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:14px 0 18px}
+#progress{height:100%;background:linear-gradient(90deg,#9861ff,#d394ff);border-radius:inherit}
+.hold{width:100%;height:58px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#0a1923;font-size:19px}
+.hold:active{transform:scale(.99)!important}
+.hold.safe{background:#44e7ae}
+.hold.warn{background:var(--yellow)}
+.hold.watch{background:#ff667a}
+.hint{margin-top:12px;font-size:14px}
+
+/* Question decks */
+.timer-row{gap:20px}
+.timer-row .meter{margin:0}
+.timer-row #progress{background:var(--color)}
+.question h2{margin:28px auto;text-align:center;line-height:1.35;font-size:clamp(22px,2vw,30px)}
+.choices,.players,.truth-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.choice{display:flex;align-items:center;gap:12px;background:var(--input);border:2px solid var(--line);border-radius:14px;min-height:84px;padding:14px;text-align:left;font-weight:550;font-size:17px}
+.choice b{border-radius:50%;min-width:34px;text-align:center;line-height:34px;color:var(--text);background:var(--line)}
+.choice .icon{margin-left:auto}
+.choice.good{border-color:#2acb98;background:#35d89917}
+.choice.bad{border-color:#f56176;background:#f561761a}
+.choice:disabled:not(.dim){opacity:1}
+.choice:not(:disabled):hover{border-color:var(--color)}
+.feedback{margin-top:25px;flex-wrap:wrap}
+.feedback strong{font-size:20px}
+
+/* Pass the phone */
+.party{margin:0}
+.party p{margin-top:12px}
+.players,.truth-cards{margin-top:26px}
+.players{row-gap:0}
+.party>.btn{margin-top:24px}
+.truth-cards button{font-weight:750;font-size:25px;color:white;padding:48px 10px;display:grid;justify-items:center;gap:15px;border-radius:18px;background:linear-gradient(140deg,#7955e7,#37268f);border:1px solid #ffffff40}
+.truth-cards button+button{background:linear-gradient(140deg,#e13c90,#971c5b)}
+.truth-cards button:hover{transform:translateY(-3px)}
+.team{flex-wrap:wrap}
+.party .team{margin-bottom:25px}
+.team span{font-size:15px;font-weight:600;padding:8px 14px;background:var(--input);border-radius:20px;overflow-wrap:anywhere}
+.team .leader{background:var(--yellow);color:#151026}
+.party h2{overflow-wrap:anywhere}
+.prompt{background:var(--input);border:1px solid var(--line);border-radius:16px;margin:22px 0;padding:24px}
+.prompt b{color:var(--accent)}
+.prompt h3{margin-top:9px;line-height:1.45}
+
+/* The same eight slots determine the artwork, challenge and prize. */
+.rotor{width:min(84%,36vh,330px);aspect-ratio:1;position:relative;margin:6px auto 24px;filter:drop-shadow(0 8px 16px #0a071844)}
+.rotor.small{width:min(65%,24vh,218px)}
+#wheel{position:absolute;inset:0;border-radius:50%;border:8px solid #ffcc36;color:white;box-shadow:inset 0 0 0 3px #8b4e18,0 0 0 2px #c47711;will-change:transform}
+#wheel b{position:absolute;inset:0;padding-top:7%;text-shadow:0 2px #20053266;font-size:clamp(16px,3.5vh,25px)}
+.small #wheel b{font-size:16px}
+.hub{position:absolute;inset:39%;background:linear-gradient(120deg,#fff58d,#ffb512);border:3px solid #fae998;color:#813b07;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px #21153388}
+.rotor::after{content:"";position:absolute;top:-15px;left:50%;transform:translateX(-50%);border-top:32px solid #ff4040;border-inline:14px solid transparent;filter:drop-shadow(0 2px 1px #29061a99)}
+.wheel-wrap p{margin-bottom:20px}
+.wheel-wrap .btn.primary{min-width:168px}
+@media(max-width:690px){
+  .arena-head{min-height:46px}
+  .arena-head .small-link,.arena-head .tools{min-width:auto;font-size:0}
+  .arena-head .tools{gap:4px}
+  .arena-head>strong{font-size:18px}
+  .arena-head .small-link{padding:8px}
+  .hud{padding:12px 16px;font-size:15px}
+  .scene{height:auto;aspect-ratio:1.44}
+  #dialogue{font-size:14px;bottom:10px;padding:7px 10px}
+  .prank-body,.question,.result,.party,.wheel-wrap{padding:20px 15px}
+  .prank-body .row{font-size:16px}
+  .hint{font-size:13px}
+  .hold{font-size:17px;white-space:normal}
+  .choices{grid-template-columns:1fr;gap:9px}
+  .choice{font-size:15px;min-height:56px;padding:9px 11px;gap:10px}
+  .choice b{line-height:29px;min-width:29px}
+  .question h2{margin:18px 0;font-size:21px}
+  .feedback{margin-top:18px}
+  .players{column-gap:10px}
+  .truth-cards button{padding:36px 6px;font-size:22px}
+  .prompt{padding:16px;margin:16px 0}
+  .prompt h3{font-size:18px}
+  .wheel-wrap{padding-top:32px}
+  .wheel-wrap .btn.primary{min-width:0}
+  .team span{font-size:13px}
+  .team{gap:6px}
+  .big-score{font-size:33px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  .playing #top{position:relative}
+  .scene{height:59vh;width:50%;float:left}
+  .prank-body{width:50%;float:right;padding:10px}
+  .prank-body .meter{margin:8px 0}
+  .hold{height:auto;min-height:44px}
+  #dialogue{font-size:13px}
+  .arena-head{min-height:38px;margin-bottom:5px}
+  .hud{padding:6px 15px}
+  .playing main.wrap{padding-top:0}
+}

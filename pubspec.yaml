@@ -1,0 +1,20 @@
+name: campus
+description: Telugu Funny Games, an offline bilingual college arcade.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: 4.14.1
+dev_dependencies:
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - docs/index.html
+    - docs/css/
+    - docs/js/
+    - docs/art/
+    - docs/fonts/

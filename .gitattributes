@@ -1,0 +1,9 @@
+* text=auto
+# Preserve the bytes bundled in the signed Android app.
+docs/** -text
+*.apk binary
+*.jar binary
+*.webp binary
+*.woff2 binary
+android/gradlew text eol=lf
+android/gradlew.bat text eol=crlf
